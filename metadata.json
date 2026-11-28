@@ -1,0 +1,6 @@
+{
+  "name": "AD RACE",
+  "description": "Global competitive advertising marketplace: live USD auctions via USDT TRC20 and verified daily missions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

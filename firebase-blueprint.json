@@ -1,0 +1,349 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user account profile with role, verification, language, and age confirmation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "ageConfirmed18Plus": { "type": "boolean" },
+        "emailVerified": { "type": "boolean" },
+        "totalMissionPoints": { "type": "number" },
+        "dailyMissionPoints": { "type": "number" },
+        "dailyPointsResetDate": { "type": "string", "maxLength": 16 },
+        "language": { "type": "string", "enum": ["uz", "en", "ru", "tr", "es"] },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "emailNotifications": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "ageConfirmed18Plus", "totalMissionPoints", "dailyMissionPoints", "createdAt", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Publicly competing advertisement entry participating in auctions and daily missions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 140 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "categoryId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 512 },
+        "coverUrl": { "type": "string", "maxLength": 512 },
+        "websiteUrl": { "type": "string", "maxLength": 512 },
+        "socialUrl": { "type": "string", "maxLength": 512 },
+        "contactInfo": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "approved", "rejected", "suspended"] },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "verified": { "type": "boolean" },
+        "currentBid": { "type": "number" },
+        "maxAutoBid": { "type": "number" },
+        "verifiedMissionPoints": { "type": "number" },
+        "bidScore": { "type": "number" },
+        "taskScore": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "scoreAchievedAt": { "type": "string", "format": "date-time" },
+        "auctionRoundId": { "type": "string", "maxLength": 128 },
+        "viewsCount": { "type": "number" },
+        "clicksCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "businessName", "description", "categoryId", "websiteUrl", "status", "verified", "currentBid", "verifiedMissionPoints", "bidScore", "taskScore", "totalScore", "viewsCount", "clicksCount", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Advertisement category taxonomy.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameUz": { "type": "string", "maxLength": 80 },
+        "nameEn": { "type": "string", "maxLength": 80 },
+        "nameRu": { "type": "string", "maxLength": 80 },
+        "nameTr": { "type": "string", "maxLength": 80 },
+        "nameEs": { "type": "string", "maxLength": 80 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameUz", "nameEn", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "AuctionRound": {
+      "title": "AuctionRound",
+      "description": "24-hour competitive bidding round state in USD.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roundNumber": { "type": "number" },
+        "title": { "type": "string", "maxLength": 140 },
+        "status": { "type": "string", "enum": ["active", "paused", "ended", "cancelled"] },
+        "durationHours": { "type": "number" },
+        "minBidIncrement": { "type": "number" },
+        "highestBid": { "type": "number" },
+        "highestBidderAdId": { "type": "string", "maxLength": 128 },
+        "highestBidderId": { "type": "string", "maxLength": 128 },
+        "winningAdId": { "type": "string", "maxLength": 128 },
+        "winningBid": { "type": "number" },
+        "bidCount": { "type": "number" },
+        "autoRestart": { "type": "boolean" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "endsAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roundNumber", "title", "status", "durationHours", "minBidIncrement", "highestBid", "bidCount", "autoRestart", "startsAt", "endsAt", "createdAt", "updatedAt"]
+    },
+    "Bid": {
+      "title": "Bid",
+      "description": "Immutable bid record placed on an approved advertisement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "auctionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adTitle": { "type": "string", "maxLength": 140 },
+        "bidderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bidderName": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "previousBid": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "outbid", "won", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "auctionId", "adId", "adTitle", "bidderId", "bidderName", "amount", "previousBid", "status", "createdAt"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "Configurable mission definition awarding verified points.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["daily", "weekly", "one_time", "special"] },
+        "rewardPoints": { "type": "number" },
+        "requirementKey": { "type": "string", "maxLength": 64 },
+        "dailyLimit": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "type", "rewardPoints", "requirementKey", "active", "createdAt", "updatedAt"]
+    },
+    "MissionCompletion": {
+      "title": "MissionCompletion",
+      "description": "Idempotent proof of a user completing a mission within an allowed period.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "missionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "missionTitle": { "type": "string", "maxLength": 140 },
+        "adId": { "type": "string", "maxLength": 128 },
+        "periodKey": { "type": "string", "maxLength": 32 },
+        "pointsAwarded": { "type": "number" },
+        "status": { "type": "string", "enum": ["verified", "pending_review", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "missionId", "missionTitle", "periodKey", "pointsAwarded", "status", "createdAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "User USD financial balance separating available and auction-reserved funds.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "availableBalance": { "type": "number" },
+        "reservedBalance": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "totalDeposited": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "availableBalance", "reservedBalance", "currency", "totalDeposited", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "Bybit TRON TRC20 (USDT) or Bybit UID deposit verification request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 256 },
+        "method": { "type": "string", "enum": ["bybit_trc20", "bybit_uid"] },
+        "amountUsd": { "type": "number" },
+        "txHash": { "type": "string", "maxLength": 128 },
+        "bybitOrderOrUid": { "type": "string", "maxLength": 128 },
+        "destinationAddress": { "type": "string", "maxLength": 128 },
+        "onChainVerified": { "type": "boolean" },
+        "onChainAmountUsd": { "type": "number" },
+        "onChainSender": { "type": "string", "maxLength": 128 },
+        "verificationNote": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "method", "amountUsd", "onChainVerified", "status", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Idempotent USD financial ledger entry for deposits, reservations, settlements, and refunds.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["deposit", "bid_reserve", "bid_release", "auction_settlement", "refund"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed", "refunded"] },
+        "provider": { "type": "string", "enum": ["bybit_trc20", "bybit_uid", "internal"] },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "amount", "currency", "status", "provider", "idempotencyKey", "description", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app user notification with unread counter support.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["outbid", "ad_approved", "ad_rejected", "mission_completed", "rank_changed", "auction_ended", "payment_success", "payment_attention"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 500 },
+        "link": { "type": "string", "maxLength": 256 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "AbuseReport": {
+      "title": "AbuseReport",
+      "description": "User moderation report against a published advertisement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adTitle": { "type": "string", "maxLength": 140 },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adId", "adTitle", "reporterId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global platform configuration including TRON TRC20 & Bybit deposit settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bidWeight": { "type": "number" },
+        "taskWeight": { "type": "number" },
+        "maxTaskPointsForFullScore": { "type": "number" },
+        "dailyMissionPointsCap": { "type": "number" },
+        "defaultAuctionDurationHours": { "type": "number" },
+        "minBidIncrement": { "type": "number" },
+        "defaultCurrency": { "type": "string", "enum": ["USD"] },
+        "trc20WalletAddress": { "type": "string", "maxLength": 128 },
+        "bybitUid": { "type": "string", "maxLength": 64 },
+        "minDepositUsd": { "type": "number" },
+        "platformRulesUz": { "type": "string", "maxLength": 4000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bidWeight", "taskWeight", "maxTaskPointsForFullScore", "dailyMissionPointsCap", "defaultAuctionDurationHours", "minBidIncrement", "defaultCurrency", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit log for sensitive admin, financial, and mission events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 256 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "action", "targetType", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User accounts and settings (PII restricted to owner and admin)."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Publicly ranked advertisements when approved, or visible to owner/admin."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Advertisement categories."
+    },
+    "/auctions/{auctionId}": {
+      "schema": { "$ref": "#/entities/AuctionRound" },
+      "description": "Live and historical auction rounds."
+    },
+    "/bids/{bidId}": {
+      "schema": { "$ref": "#/entities/Bid" },
+      "description": "Transparent bid history entries."
+    },
+    "/missions/{missionId}": {
+      "schema": { "$ref": "#/entities/Mission" },
+      "description": "Daily, weekly, one-time, and special missions."
+    },
+    "/mission_completions/{completionId}": {
+      "schema": { "$ref": "#/entities/MissionCompletion" },
+      "description": "Idempotent mission completion records preventing duplicate rewards."
+    },
+    "/wallets/{userId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "Private user USD wallet balances."
+    },
+    "/deposit_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "Bybit TRON TRC20 and internal UID deposit verification requests."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Private user financial transactions."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Private user notifications."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AbuseReport" },
+      "description": "Abuse and moderation reports."
+    },
+    "/admin_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Global platform configuration."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative and financial audit logs."
+    }
+  }
+}
