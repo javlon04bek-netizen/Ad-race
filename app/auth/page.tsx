@@ -38,6 +38,10 @@ const AUTH_MESSAGES: Record<
     errInUse: string;
     errWeakPass: string;
     errPopupClosed: string;
+    errPopupBlocked: string;
+    errUnauthorizedDomain: string;
+    errInvalidEmail: string;
+    errTooManyRequests: string;
     errGeneric: string;
   }
 > = {
@@ -49,12 +53,16 @@ const AUTH_MESSAGES: Record<
     err18Plus: 'Pullik USD reklama va auksionlarda qatnashish uchun 18 yoshdan katta bo‘lishingiz shart.',
     errNameRequired: 'Ismingizni kiriting.',
     errRegisterSuccess: 'Ro‘yxatdan o‘tdingiz! Email tasdiqlash havolasi yuborildi.',
-    errOpNotAllowed: 'Email/parol kirish usuli Firebase Console’da hali yoqilmagan. Hozircha Google orqali kiring yoki Firebase Console -> Authentication -> Email/Password ni yoqing.',
+    errOpNotAllowed: 'Email/parol kirish usuli Firebase Console’da hali yoqilmagan. Firebase Console → Authentication → Sign-in method → Email/Password ni yoqing.',
     errBadCred: 'Email yoki parol noto‘g‘ri kiritildi.',
     errUserNotFound: 'Bunday email bilan foydalanuvchi topilmadi.',
     errInUse: 'Bu email manzili allaqachon ro‘yxatdan o‘tgan.',
     errWeakPass: 'Parol kamida 6 ta belgidan iborat bo‘lishi kerak.',
     errPopupClosed: 'Google oynasi yopildi. Qayta urinib ko‘ring.',
+    errPopupBlocked: 'Telegram/brauzer Google oynasini blokladi. Email va parol orqali kiring yoki tashqi brauzerda oching.',
+    errUnauthorizedDomain: 'Ushbu sayt domeni Firebase Authorized domains ro‘yxatiga qo‘shilmagan. Firebase Console → Authentication → Settings → Authorized domains ga domeningizni qo‘shing.',
+    errInvalidEmail: 'Email manzili noto‘g‘ri formatda kiritilgan.',
+    errTooManyRequests: 'Juda ko‘p urinish. Bir necha daqiqadan so‘ng qayta urinib ko‘ring.',
     errGeneric: 'Kirish jarayonida xatolik yuz berdi. Qayta urinib ko‘ring.',
   },
   en: {
@@ -65,12 +73,16 @@ const AUTH_MESSAGES: Record<
     err18Plus: 'You must be at least 18 years old to participate in paid USD auctions.',
     errNameRequired: 'Please enter your full name.',
     errRegisterSuccess: 'Account created! A verification email has been sent.',
-    errOpNotAllowed: 'Email/Password sign-in is not enabled yet in Firebase Console. Use Google Sign-In or enable Email/Password.',
+    errOpNotAllowed: 'Email/Password sign-in is not enabled yet in Firebase Console. Enable it under Authentication → Sign-in method.',
     errBadCred: 'Incorrect email or password.',
     errUserNotFound: 'No user found with this email address.',
     errInUse: 'This email address is already registered.',
     errWeakPass: 'Password must be at least 6 characters.',
     errPopupClosed: 'Google sign-in popup was closed. Please try again.',
+    errPopupBlocked: 'Popup blocked inside Telegram/browser WebView. Please use Email & password or open in external browser.',
+    errUnauthorizedDomain: 'This domain is not authorized in Firebase Console → Authentication → Settings → Authorized domains.',
+    errInvalidEmail: 'Invalid email address format.',
+    errTooManyRequests: 'Too many attempts. Please wait a moment and try again.',
     errGeneric: 'Authentication failed. Please try again.',
   },
   ru: {
@@ -81,12 +93,16 @@ const AUTH_MESSAGES: Record<
     err18Plus: 'Для участия в платных USD аукционах вам должно быть не менее 18 лет.',
     errNameRequired: 'Введите ваше имя.',
     errRegisterSuccess: 'Аккаунт создан! Письмо для подтверждения отправлено.',
-    errOpNotAllowed: 'Вход по Email/паролю ещё не включён в Firebase Console. Используйте вход через Google.',
+    errOpNotAllowed: 'Вход по Email/паролю ещё не включён в Firebase Console (Authentication → Sign-in method).',
     errBadCred: 'Неверный email или пароль.',
     errUserNotFound: 'Пользователь с таким email не найден.',
     errInUse: 'Этот email уже зарегистрирован.',
     errWeakPass: 'Пароль должен содержать минимум 6 символов.',
     errPopupClosed: 'Окно Google было закрыто. Попробуйте ещё раз.',
+    errPopupBlocked: 'Всплывающее окно заблокировано в WebView. Используйте вход по Email и паролю.',
+    errUnauthorizedDomain: 'Этот домен не добавлен в Firebase Console → Authentication → Settings → Authorized domains.',
+    errInvalidEmail: 'Некорректный формат email.',
+    errTooManyRequests: 'Слишком много попыток. Подождите немного и повторите.',
     errGeneric: 'Ошибка входа. Пожалуйста, попробуйте снова.',
   },
   tr: {
@@ -97,12 +113,16 @@ const AUTH_MESSAGES: Record<
     err18Plus: 'Ücretli USD açık artırmalara katılmak için en az 18 yaşında olmalısınız.',
     errNameRequired: 'Lütfen adınızı girin.',
     errRegisterSuccess: 'Hesap oluşturuldu! Doğrulama bağlantısı gönderildi.',
-    errOpNotAllowed: 'E-posta/şifre girişi Firebase Console üzerinde henüz aktif değil. Google ile giriş yapın.',
+    errOpNotAllowed: 'E-posta/şifre girişi Firebase Console üzerinde henüz aktif değil.',
     errBadCred: 'Hatalı e-posta veya şifre.',
     errUserNotFound: 'Bu e-posta adresine sahip kullanıcı bulunamadı.',
     errInUse: 'Bu e-posta adresi zaten kayıtlı.',
     errWeakPass: 'Şifre en az 6 karakter olmalıdır.',
     errPopupClosed: 'Google giriş penceresi kapatıldı. Tekrar deneyin.',
+    errPopupBlocked: 'Açılır pencere engellendi. E-posta ve şifre ile giriş yapın.',
+    errUnauthorizedDomain: 'Bu alan adı Firebase Console → Authorized domains listesine eklenmemiş.',
+    errInvalidEmail: 'Geçersiz e-posta adresi.',
+    errTooManyRequests: 'Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.',
     errGeneric: 'Giriş sırasında hata oluştu. Tekrar deneyin.',
   },
   es: {
@@ -113,12 +133,16 @@ const AUTH_MESSAGES: Record<
     err18Plus: 'Debes tener al menos 18 años para participar en subastas en USD.',
     errNameRequired: 'Ingresa tu nombre completo.',
     errRegisterSuccess: '¡Cuenta creada! Se envió un correo de verificación.',
-    errOpNotAllowed: 'El acceso con correo aún no está habilitado en Firebase Console. Usa Google.',
+    errOpNotAllowed: 'El acceso con correo aún no está habilitado en Firebase Console.',
     errBadCred: 'Correo o contraseña incorrectos.',
     errUserNotFound: 'No existe un usuario con este correo.',
     errInUse: 'Este correo ya está registrado.',
     errWeakPass: 'La contraseña debe tener al menos 6 caracteres.',
     errPopupClosed: 'Se cerró la ventana de Google. Inténtalo de nuevo.',
+    errPopupBlocked: 'Ventana emergente bloqueada. Usa correo y contraseña o abre en el navegador.',
+    errUnauthorizedDomain: 'Este dominio no está autorizado en Firebase Console → Authorized domains.',
+    errInvalidEmail: 'Formato de correo inválido.',
+    errTooManyRequests: 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
     errGeneric: 'Error de autenticación. Inténtalo de nuevo.',
   },
 };
@@ -151,6 +175,10 @@ export default function AuthPage() {
   const mapAuthError = (err: unknown): string => {
     const msg = err instanceof Error ? err.message : String(err);
     if (msg.includes('auth/operation-not-allowed')) return m.errOpNotAllowed;
+    if (msg.includes('auth/unauthorized-domain')) return m.errUnauthorizedDomain;
+    if (msg.includes('auth/popup-blocked')) return m.errPopupBlocked;
+    if (msg.includes('auth/invalid-email')) return m.errInvalidEmail;
+    if (msg.includes('auth/too-many-requests')) return m.errTooManyRequests;
     if (msg.includes('auth/invalid-credential') || msg.includes('auth/wrong-password')) return m.errBadCred;
     if (msg.includes('auth/user-not-found')) return m.errUserNotFound;
     if (msg.includes('auth/email-already-in-use')) return m.errInUse;
@@ -219,7 +247,7 @@ export default function AuthPage() {
           ageConfirmed18Plus: age18Plus,
           language: lang,
         });
-        await sendEmailVerification(cred.user);
+        await sendEmailVerification(cred.user).catch(() => {});
         setSuccessMsg(m.errRegisterSuccess);
       } catch (err) {
         setErrorMsg(mapAuthError(err));
